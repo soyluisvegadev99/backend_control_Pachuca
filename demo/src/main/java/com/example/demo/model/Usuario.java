@@ -11,6 +11,10 @@ public class Usuario {
     private String nombre;
     private String apellido;
     private String usuario;
+
+
+
+    private String rol;
     @Column(nullable = false,unique = true)
     private String correo;
     private String password;
@@ -26,7 +30,13 @@ public class Usuario {
     public int getId_usuario() {
         return id_usuario;
     }
+    public String getRol() {
+        return rol;
+    }
 
+    public void setRol(String rol) {
+        this.rol = rol;
+    }
     public void setId_usuario(int id_usuario) {
         this.id_usuario = id_usuario;
     }

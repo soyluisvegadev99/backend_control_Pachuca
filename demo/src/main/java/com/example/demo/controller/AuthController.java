@@ -10,28 +10,26 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/auth")
 public class AuthController {
 
     @Autowired
-    private AutheticationManager autheticationManager;
+    private AuthenticationManager authenticationManager;
 
     @Autowired
     private JwtService jwtService;
 
-    @PostMapping("/login")
+    @PostMapping("/auth/login")
     public String login(@RequestBody LoginRequest loginRequest){
         try{
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
-                            loginRequest.getUsername(),
+                            loginRequest.getCorreo(),
                             loginRequest.getPassword()
                     )
             );
 
             return jwtService.generateToken(authentication.getName());
-        }
-    } catch (
+        } catch (
         AuthenticationException e) {
             return "Usuario o contraseña incorrectos";
         }

@@ -59,7 +59,7 @@ public class UsuarioController {
     public void eliminarUsuario(@PathVariable int id_usuario){
         usuarioService.delete(id_usuario);
     }
-
+    /*
     @PostMapping("/usuarios/login")
     public ResponseEntity<String> login(@RequestBody LoginRequest loginRequest){
         try{
@@ -72,5 +72,5 @@ public class UsuarioController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
         }
 
-    }
+    }*/
 }

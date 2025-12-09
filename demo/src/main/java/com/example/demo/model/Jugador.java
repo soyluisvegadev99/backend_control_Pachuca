@@ -19,6 +19,24 @@ public class Jugador {
     @Column(nullable = true,unique = true)
     private String email;
     private String urlfoto;
+    private float peso;
+    private float estatura;
+
+    public float getPeso() {
+        return peso;
+    }
+
+    public void setPeso(float peso) {
+        this.peso = peso;
+    }
+
+    public float getEstatura() {
+        return estatura;
+    }
+
+    public void setEstatura(float estatura) {
+        this.estatura = estatura;
+    }
 
     @ManyToOne
     @JoinColumn(name = "id_direccion")
